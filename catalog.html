@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - LUXE STREET</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="catalog-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1><a href="index.html">LUXE STREET</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html" class="active">Каталог</a></li>
+                <li><a href="#new">Новинки</a></li>
+                <li><a href="#sale">Sale</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">☰</div>
+                <div class="search-icon" id="searchBtn">🔍</div>
+                <div class="cart-icon" id="cartBtn">🛒<span class="cart-count">0</span></div>
+                <div class="wishlist-icon" id="wishlistBtn">♡<span class="wishlist-count">0</span></div>
+                <div class="user-icon" id="userBtn">👤</div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-content">
+                <div class="mobile-menu-header">
+                    <h2>LUXE STREET</h2>
+                    <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
+                </div>
+                <ul class="mobile-menu-links">
+                    <li><a href="index.html" onclick="closeMobileMenu()">Главная</a></li>
+                    <li><a href="catalog.html" onclick="closeMobileMenu()">Каталог</a></li>
+                    <li><a href="#collections" onclick="closeMobileMenu()">Коллекции</a></li>
+                    <li><a href="#new" onclick="closeMobileMenu()">Новинки</a></li>
+                    <li><a href="#sale" onclick="closeMobileMenu()">Sale</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+    </nav>
+
+    <!-- Catalog Header -->
+    <section class="catalog-header">
+        <div class="container">
+            <h1>Каталог товаров</h1>
+            <p>Полная коллекция премиальной уличной моды</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <h3>Категория</h3>
+                    <div class="filter-options">
+                        <label><input type="checkbox" value="all" checked> Все товары</label>
+                        <label><input type="checkbox" value="hoodies"> Худи</label>
+                        <label><input type="checkbox" value="jackets"> Куртки</label>
+                        <label><input type="checkbox" value="pants"> Брюки</label>
+                        <label><input type="checkbox" value="tshirts"> Футболки</label>
+                        <label><input type="checkbox" value="accessories"> Аксессуары</label>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Цена</h3>
+                    <div class="price-range">
+                        <input type="range" id="priceMin" min="0" max="20000" value="0">
+                        <input type="range" id="priceMax" min="0" max="20000" value="20000">
+                        <div class="price-values">
+                            <span id="minPrice">0 сом</span> - <span id="maxPrice">20,000 сом</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Размер</h3>
+                    <div class="size-filters">
+                        <button class="size-filter" data-size="XS">XS</button>
+                        <button class="size-filter" data-size="S">S</button>
+                        <button class="size-filter" data-size="M">M</button>
+                        <button class="size-filter" data-size="L">L</button>
+                        <button class="size-filter" data-size="XL">XL</button>
+                        <button class="size-filter" data-size="XXL">XXL</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Сортировка</h3>
+                    <select id="sortSelect">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-low">Цена: по возрастанию</option>
+                        <option value="price-high">Цена: по убыванию</option>
+                        <option value="name">По названию</option>
+                        <option value="newest">Новинки</option>
+                    </select>
+                </div>
+                
+                <button class="clear-filters">Очистить фильтры</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="catalog-products">
+        <div class="container">
+            <div class="products-header">
+                <div class="results-count">
+                    <span id="resultsCount">Показано: 16 товаров</span>
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">⊞</button>
+                    <button class="view-btn" data-view="list">☰</button>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+            
+            <div class="load-more-container">
+                <button class="load-more-btn" id="loadMoreBtn">Загрузить еще</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LUXE STREET</h3>
+                    <p>Премиальная уличная мода для нового поколения</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Покупателям</h4>
+                    <ul>
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Возврат товара</a></li>
+                        <li><a href="#">Размерная сетка</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>+7 (495) 123-45-67</li>
+                        <li>info@luxestreet.ru</li>
+                        <li>Бишкек, ул. Киевская 127, 1</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals (same as main page) -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Корзина</h2>
+                <span class="close" id="closeCart">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <div class="total-line">
+                        <span>Итого: </span>
+                        <span id="cartTotal">0 сом</span>
+                    </div>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-secondary" id="clearCart">Очистить корзину</button>
+                    <button class="btn-primary" id="checkout">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="wishlistModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Избранное</h2>
+                <span class="close" id="closeWishlist">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="wishlistItems"></div>
+                <div class="wishlist-actions">
+                    <button class="btn-secondary" id="clearWishlist">Очистить избранное</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Поиск товаров</h2>
+                <span class="close" id="closeSearch">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="search-input-container">
+                    <input type="text" id="searchInput" placeholder="Введите название товара...">
+                    <button id="searchButton">Найти</button>
+                </div>
+                <div id="searchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quickViewModal" class="modal">
+        <div class="modal-content quick-view-content">
+            <div class="modal-header">
+                <h2 id="quickViewTitle">Быстрый просмотр</h2>
+                <span class="close" id="closeQuickView">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="quick-view-layout">
+                    <div class="quick-view-image">
+                        <img id="quickViewImg" src="" alt="">
+                    </div>
+                    <div class="quick-view-info">
+                        <h3 id="quickViewName"></h3>
+                        <p class="quick-view-price" id="quickViewPrice"></p>
+                        <div class="quick-view-actions">
+                            <button class="btn-primary" id="quickViewAddToCart">Добавить в корзину</button>
+                            <button class="btn-secondary" id="quickViewAddToWishlist">В избранное</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="catalog-script.js"></script>
+</body>
+</html>

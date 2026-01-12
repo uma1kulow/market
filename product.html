@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oversized Hoodie - LUXE STREET</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="product-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1><a href="index.html">LUXE STREET</a></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="#collections">Коллекции</a></li>
+                <li><a href="#new">Новинки</a></li>
+                <li><a href="#sale">Sale</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">☰</div>
+                <div class="search-icon" id="searchBtn">🔍</div>
+                <div class="cart-icon" id="cartBtn">🛒<span class="cart-count">0</span></div>
+                <div class="wishlist-icon" id="wishlistBtn">♡<span class="wishlist-count">0</span></div>
+                <div class="user-icon" id="userBtn">👤</div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-content">
+                <div class="mobile-menu-header">
+                    <h2>LUXE STREET</h2>
+                    <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
+                </div>
+                <ul class="mobile-menu-links">
+                    <li><a href="index.html" onclick="closeMobileMenu()">Главная</a></li>
+                    <li><a href="catalog.html" onclick="closeMobileMenu()">Каталог</a></li>
+                    <li><a href="#collections" onclick="closeMobileMenu()">Коллекции</a></li>
+                    <li><a href="#new" onclick="closeMobileMenu()">Новинки</a></li>
+                    <li><a href="#sale" onclick="closeMobileMenu()">Sale</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Главная</a> / <a href="#">Одежда</a> / <a href="#">Худи</a> / <span>Oversized Hoodie</span>
+        </div>
+    </div>
+
+    <!-- Product Section -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-layout">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="mainImage" src="https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000" alt="Oversized Hoodie" loading="lazy">
+                        <div class="image-overlay">
+                            <button class="zoom-btn">🔍</button>
+                        </div>
+                    </div>
+                    <div class="thumbnail-images">
+                        <img class="thumbnail active" src="https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg?auto=compress&cs=tinysrgb&w=200&h=250" alt="Front view" loading="lazy">
+                        <img class="thumbnail" src="https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=200&h=250" alt="Back view" loading="lazy">
+                        <img class="thumbnail" src="https://images.pexels.com/photos/1656684/pexels-photo-1656684.jpeg?auto=compress&cs=tinysrgb&w=200&h=250" alt="Side view" loading="lazy">
+                        <img class="thumbnail" src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=200&h=250" alt="Detail view" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info-detail">
+                    <div class="product-badges">
+                        <span class="badge new">Новинка</span>
+                        <span class="badge bestseller">Хит продаж</span>
+                    </div>
+                    
+                    <h1 class="product-title">Oversized Hoodie Premium</h1>
+                    <p class="product-subtitle">Премиальное худи в стиле streetwear</p>
+                    
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(127 отзывов)</span>
+                    </div>
+                    
+                    <div class="product-price-section">
+                        <span class="current-price">8,990 сом</span>
+                        <span class="old-price">12,990 сом</span>
+                        <span class="discount">-31%</span>
+                    </div>
+                    
+                    <!-- Color Selection -->
+                    <div class="product-options">
+                        <div class="option-group">
+                            <h3>Цвет: <span id="selectedColor">Черный</span></h3>
+                            <div class="color-options">
+                                <div class="color-option active" data-color="Черный" style="background: #000"></div>
+                                <div class="color-option" data-color="Серый" style="background: #666"></div>
+                                <div class="color-option" data-color="Белый" style="background: #fff; border: 2px solid #ddd"></div>
+                                <div class="color-option" data-color="Красный" style="background: #ff0040"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Size Selection -->
+                        <div class="option-group">
+                            <h3>Размер: <span id="selectedSize">M</span></h3>
+                            <div class="size-options">
+                                <div class="size-option" data-size="XS">XS</div>
+                                <div class="size-option" data-size="S">S</div>
+                                <div class="size-option active" data-size="M">M</div>
+                                <div class="size-option" data-size="L">L</div>
+                                <div class="size-option" data-size="XL">XL</div>
+                                <div class="size-option" data-size="XXL">XXL</div>
+                            </div>
+                            <a href="#" class="size-guide">Таблица размеров</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Quantity and Add to Cart -->
+                    <div class="purchase-section">
+                        <div class="quantity-selector">
+                            <button class="qty-btn minus">-</button>
+                            <input type="number" class="qty-input" value="1" min="1" max="10">
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                        
+                        <button class="add-to-cart-btn" id="addToCartBtn">
+                            <span class="btn-text">Добавить в корзину</span>
+                            <span class="btn-icon">🛒</span>
+                        </button>
+                        
+                        <button class="buy-now-btn" id="buyNowBtn">
+                            <span class="btn-text">Купить сейчас</span>
+                            <span class="btn-icon">⚡</span>
+                        </button>
+                        
+                        <button class="wishlist-btn" id="wishlistBtn">
+                            <span>♡</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Product Features -->
+                    <div class="product-features">
+                        <div class="feature">
+                            <span class="feature-icon">🚚</span>
+                            <div class="feature-text">
+                                <strong>Бесплатная доставка</strong>
+                                <p>При заказе от 5,000 сом</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">↩️</span>
+                            <div class="feature-text">
+                                <strong>Легкий возврат</strong>
+                                <p>30 дней на возврат</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🔒</span>
+                            <div class="feature-text">
+                                <strong>Безопасная оплата</strong>
+                                <p>SSL шифрование</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Tabs -->
+    <section class="product-tabs">
+        <div class="container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="description">Описание</button>
+                <button class="tab-btn" data-tab="specifications">Характеристики</button>
+                <button class="tab-btn" data-tab="reviews">Отзывы (127)</button>
+                <button class="tab-btn" data-tab="delivery">Доставка</button>
+            </div>
+            
+            <div class="tabs-content">
+                <div class="tab-panel active" id="description">
+                    <h3>Описание товара</h3>
+                    <p>Премиальное худи в стиле oversized из высококачественного хлопка с добавлением полиэстера. Идеально подходит для создания стильных streetwear образов.</p>
+                    <ul>
+                        <li>Мягкий и приятный к телу материал</li>
+                        <li>Удобный крой oversized</li>
+                        <li>Качественная печать логотипа</li>
+                        <li>Усиленные швы для долговечности</li>
+                        <li>Подходит для повседневной носки</li>
+                    </ul>
+                </div>
+                
+                <div class="tab-panel" id="specifications">
+                    <h3>Характеристики</h3>
+                    <table class="specs-table">
+                        <tr><td>Материал</td><td>80% хлопок, 20% полиэстер</td></tr>
+                        <tr><td>Крой</td><td>Oversized</td></tr>
+                        <tr><td>Страна производства</td><td>Турция</td></tr>
+                        <tr><td>Уход</td><td>Машинная стирка при 30°C</td></tr>
+                        <tr><td>Сезон</td><td>Демисезон</td></tr>
+                    </table>
+                </div>
+                
+                <div class="tab-panel" id="reviews">
+                    <h3>Отзывы покупателей</h3>
+                    <div class="reviews-summary">
+                        <div class="rating-overview">
+                            <span class="big-rating">4.8</span>
+                            <div class="stars-big">★★★★★</div>
+                            <p>127 отзывов</p>
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-header">
+                            <strong>Анна К.</strong>
+                            <div class="stars">★★★★★</div>
+                            <span class="review-date">15 января 2026</span>
+                        </div>
+                        <p>Отличное качество! Худи очень мягкое и удобное. Размер соответствует описанию.</p>
+                    </div>
+                </div>
+                
+                <div class="tab-panel" id="delivery">
+                    <h3>Доставка и оплата</h3>
+                    <div class="delivery-options">
+                        <div class="delivery-option">
+                            <strong>Курьерская доставка</strong>
+                            <p>По Бишкеку - 1-2 дня, 300 сом</p>
+                            <p>По Кыргызстану - 3-7 дней, 500 сом</p>
+                        </div>
+                        <div class="delivery-option">
+                            <strong>Самовывоз</strong>
+                            <p>Бесплатно из наших магазинов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">Похожие товары</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=400&h=500" alt="Cargo Pants" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Cargo Pants</h3>
+                        <p class="product-price">12,490 сом</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=400&h=500" alt="Bomber Jacket" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Bomber Jacket</h3>
+                        <p class="product-price">15,990 сом</p>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/1656684/pexels-photo-1656684.jpeg?auto=compress&cs=tinysrgb&w=400&h=500" alt="Streetwear T-Shirt" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Streetwear T-Shirt</h3>
+                        <p class="product-price">4,990 сом</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LUXE STREET</h3>
+                    <p>Премиальная уличная мода для нового поколения</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Покупателям</h4>
+                    <ul>
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Возврат товара</a></li>
+                        <li><a href="#">Размерная сетка</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>+7 (495) 123-45-67</li>
+                        <li>info@luxestreet.ru</li>
+                        <li>Бишкек, ул. Киевская 127, 1</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="product-script.js"></script>
+</body>
+</html>
